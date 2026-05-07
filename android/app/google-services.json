@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "71866762580",
+    "project_id": "emptyfun",
+    "storage_bucket": "emptyfun.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:71866762580:android:1700a03f63619e1a0ef4c1",
+        "android_client_info": {
+          "package_name": "com.mtttttfunsa.apps"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtnPQvKK3IoEmAKkwntbRUxFllA-KG-Vc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

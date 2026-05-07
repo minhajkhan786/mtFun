@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Device features (optional) -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.fingerprint" android:required="false" />
+
+    <!-- Network -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Notifications (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+
+
+
+
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
+    <!-- Storage/media -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+
+    <application
+        android:label="Mt Fun"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+
+        <!-- (Optional) FCM defaults -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="default_channel" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/launcher_icon" />
+
+        <!-- Optional: accent color -->
+        <!--
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_color" />
+        -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <!-- Theme visible while Flutter initializes -->
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+
+            <!-- MAIN/LAUNCHER -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Flutter embedding v2 -->
+        <meta-data android:name="flutterEmbedding" android:value="2" />
+    </application>
+
+    <!-- Package visibility / queries -->
+    <queries>
+        <!-- process text -->
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+
+        <!-- WhatsApp native scheme -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="whatsapp" />
+        </intent>
+
+        <!-- WhatsApp https fallback -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" android:host="wa.me" />
+        </intent>
+
+        <!-- Optional: generic https -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+
+        <!-- Optional: package visibility -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.google.android.apps.nbu.paisa.user" />
+        <package android:name="com.phonepe.app" />
+        <package android:name="net.one97.paytm" />
+
+        <!-- UPI scheme -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="upi"/>
+        </intent>
+    </queries>
+</manifest>
+
+
+
+
+    <!--<manifest xmlns:android="http://schemas.android.com/apk/res/android">-->
+
+<!--    &lt;!&ndash; Device features &ndash;&gt;-->
+<!--    <uses-feature android:name="android.hardware.telephony" android:required="false" />-->
+<!--    <uses-feature android:name="android.hardware.fingerprint" android:required="false" />-->
+
+<!--    &lt;!&ndash; Network & core &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.INTERNET"/>-->
+
+<!--    &lt;!&ndash; Biometrics &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.USE_BIOMETRIC" />-->
+<!--    <uses-permission android:name="android.permission.USE_FINGERPRINT" />-->
+
+<!--    &lt;!&ndash; App permissions &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.RECORD_AUDIO" />-->
+<!--    <uses-permission android:name="android.permission.CALL_PHONE" />-->
+<!--    &lt;!&ndash; Android 13+ notifications &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />-->
+
+<!--    &lt;!&ndash; Storage: READ_EXTERNAL_STORAGE only up to SDK 32; 33+ use READ_MEDIA_* &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />-->
+<!--    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />-->
+<!--    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />-->
+<!--    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />-->
+
+<!--    <application-->
+<!--        android:label="Mt Fun"-->
+<!--        android:name="${applicationName}"-->
+<!--        android:icon="@mipmap/ic_launcher">-->
+
+<!--        &lt;!&ndash; Default FCM channel + icon (system-shown notifications) &ndash;&gt;-->
+<!--        <meta-data-->
+<!--            android:name="com.google.firebase.messaging.default_notification_channel_id"-->
+<!--            android:value="default_channel" />-->
+<!--        <meta-data-->
+<!--            android:name="com.google.firebase.messaging.default_notification_icon"-->
+<!--            android:resource="@drawable/launcher_icon" />-->
+
+<!--        <activity-->
+<!--            android:name=".MainActivity"-->
+<!--            android:exported="true"-->
+<!--            android:launchMode="singleTop"-->
+<!--            android:taskAffinity=""-->
+<!--            android:theme="@style/LaunchTheme"-->
+<!--            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"-->
+<!--            android:hardwareAccelerated="true"-->
+<!--            android:windowSoftInputMode="adjustResize">-->
+
+<!--            &lt;!&ndash; Theme visible while Flutter initializes &ndash;&gt;-->
+<!--            <meta-data-->
+<!--                android:name="io.flutter.embedding.android.NormalTheme"-->
+<!--                android:resource="@style/NormalTheme" />-->
+
+<!--            &lt;!&ndash; Single MAIN/LAUNCHER &ndash;&gt;-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.intent.action.MAIN"/>-->
+<!--                <category android:name="android.intent.category.LAUNCHER"/>-->
+<!--            </intent-filter>-->
+<!--        </activity>-->
+
+<!--        &lt;!&ndash; Flutter embedding v2 &ndash;&gt;-->
+<!--        <meta-data android:name="flutterEmbedding" android:value="2" />-->
+<!--    </application>-->
+
+<!--    &lt;!&ndash; Package visibility / queries &ndash;&gt;-->
+<!--    <queries>-->
+<!--        <intent>-->
+<!--            <action android:name="android.intent.action.PROCESS_TEXT"/>-->
+<!--            <data android:mimeType="text/plain"/>-->
+<!--        </intent>-->
+
+<!--        &lt;!&ndash; WhatsApp native scheme &ndash;&gt;-->
+<!--        <intent>-->
+<!--            <action android:name="android.intent.action.VIEW" />-->
+<!--            <data android:scheme="whatsapp" />-->
+<!--        </intent>-->
+
+<!--        &lt;!&ndash; WhatsApp https fallback &ndash;&gt;-->
+<!--        <intent>-->
+<!--            <action android:name="android.intent.action.VIEW" />-->
+<!--            <data android:scheme="https" android:host="wa.me" />-->
+<!--        </intent>-->
+
+<!--        &lt;!&ndash; Optional: generic https &ndash;&gt;-->
+<!--        <intent>-->
+<!--            <action android:name="android.intent.action.VIEW" />-->
+<!--            <data android:scheme="https" />-->
+<!--        </intent>-->
+
+<!--        &lt;!&ndash; Optional: package visibility &ndash;&gt;-->
+<!--        <package android:name="com.whatsapp" />-->
+
+<!--        &lt;!&ndash; UPI apps (optional) &ndash;&gt;-->
+<!--        <package android:name="com.google.android.apps.nbu.paisa.user" />-->
+<!--        <package android:name="com.phonepe.app" />-->
+<!--        <package android:name="net.one97.paytm" />-->
+
+<!--        &lt;!&ndash; UPI scheme &ndash;&gt;-->
+<!--        <intent>-->
+<!--            <action android:name="android.intent.action.VIEW"/>-->
+<!--            <data android:scheme="upi"/>-->
+<!--        </intent>-->
+<!--    </queries>-->
+<!--</manifest>-->
